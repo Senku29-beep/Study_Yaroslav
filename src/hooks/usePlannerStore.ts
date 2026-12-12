@@ -104,7 +104,7 @@ function savePendingSheetOps(ops: SheetSyncOperation[]) {
   }
 }
 
-const VALID_SUBJECTS = new Set<SubjectKey>(['biology', 'math', 'russian']);
+const VALID_SUBJECTS = new Set<SubjectKey>(['physics', 'informatics', 'math', 'russian']);
 
 function sanitizeSubject(s: unknown): SubjectKey | undefined {
   return typeof s === 'string' && VALID_SUBJECTS.has(s as SubjectKey) ? (s as SubjectKey) : undefined;
@@ -171,11 +171,11 @@ function loadInitialLessons(): Lesson[] {
         },
         {
           id: `demo_1_${Date.now()}`,
-          title: 'Демо: клеточный цикл, митоз и мейоз (№24)',
+          title: 'Демо: законы сохранения и динамика в механике (№22, №26)',
           platform: 'Вебиум',
           duration: 45,
           date: t,
-          subjects: ['biology'],
+          subjects: ['physics'],
           priority: 'medium',
           notes: '',
           subtasks: [],
@@ -198,6 +198,21 @@ function loadInitialLessons(): Lesson[] {
           status: 'planned',
           isDemo: true,
           createdAt: Date.now() + 2,
+        },
+        {
+          id: `demo_3_${Date.now()}`,
+          title: 'Демо: динамическое программирование и задание №26',
+          platform: '100балльный репетитор',
+          duration: 45,
+          date: addDays(t, 1),
+          subjects: ['informatics'],
+          priority: 'medium',
+          notes: '',
+          subtasks: [],
+          files: [],
+          status: 'planned',
+          isDemo: true,
+          createdAt: Date.now() + 3,
         },
       ];
       localStorage.setItem(STORAGE_KEYS.LESSONS, JSON.stringify(demo));
@@ -802,7 +817,7 @@ export function usePlannerStore() {
         if (pushedExamIds.size > 0) {
           setExams((prev) => {
             const next: ExamsData = { ...prev };
-            for (const key of ['russian', 'math', 'biology'] as ExamSubjectKey[]) {
+            for (const key of ['russian', 'math', 'physics', 'informatics'] as ExamSubjectKey[]) {
               const st = next[key];
               if (!st) continue;
               next[key] = {
@@ -1553,7 +1568,7 @@ export function usePlannerStore() {
 
         setExams((prev) => {
           const next: ExamsData = {};
-          const subjectKeys: ExamSubjectKey[] = ['russian', 'math', 'biology'];
+          const subjectKeys: ExamSubjectKey[] = ['russian', 'math', 'physics', 'informatics'];
           for (const key of subjectKeys) {
             const curState = prev[key] || { attempts: [], goal: null };
             const incomingForSubj = visibleSheetExams
@@ -1643,7 +1658,7 @@ export function usePlannerStore() {
         .filter((l) => !l.isDemo)
         .forEach((l) => ops.push(buildLessonSyncOp('upsert_lesson', l)));
 
-      (['russian', 'math', 'biology'] as ExamSubjectKey[]).forEach((subj) => {
+      (['russian', 'math', 'physics', 'informatics'] as ExamSubjectKey[]).forEach((subj) => {
         (examsRef.current[subj]?.attempts || []).forEach((att) =>
           ops.push(buildExamSyncOp('upsert_exam', subj, att))
         );
@@ -1680,7 +1695,7 @@ export function usePlannerStore() {
           );
           setExams((prev) => {
             const next: ExamsData = { ...prev };
-            for (const key of ['russian', 'math', 'biology'] as ExamSubjectKey[]) {
+            for (const key of ['russian', 'math', 'physics', 'informatics'] as ExamSubjectKey[]) {
               const st = next[key];
               if (!st) continue;
               next[key] = {
