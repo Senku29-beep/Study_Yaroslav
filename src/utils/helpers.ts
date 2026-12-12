@@ -803,7 +803,11 @@ export function mapSheetRows(rows: string[][]): Lesson[] {
         donePct >= 100;
 
       const subjects = parseSubjectsListFromCell(getCell(cols, colIdx.subject));
-      const subtasks = parseSheetList(rawSubtasks).map((t) => ({ text: t, done: false }));
+      const subtasks = parseSheetList(rawSubtasks).map((t) => {
+        const done = /^[✓√]/u.test(t);
+        const text = t.replace(/^[✓○\-√\s]+/u, '').trim();
+        return { text: text || t, done };
+      });
       const files = parseSheetList(getCell(cols, colIdx.files))
         .filter((f) => isHttpUrl(f))
         .map((f) => ({
@@ -836,6 +840,7 @@ export function mapSheetRows(rows: string[][]): Lesson[] {
         id: stableId,
         source: 'sheet',
         sheetStatus: statusVal,
+        sheetRowId: explicitId || undefined,
         title,
         subjects,
         date: dateIso,
@@ -1032,6 +1037,7 @@ export function mapSheetExams(
         primary: planned ? 0 : primary,
         secondary: planned ? 0 : secondary,
         source: 'sheet',
+        sheetRowId: explicitId || undefined,
       },
     });
   });
