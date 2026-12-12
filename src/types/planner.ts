@@ -1,6 +1,6 @@
-export type SubjectKey = 'biology' | 'math' | 'russian';
+export type SubjectKey = 'physics' | 'informatics' | 'math' | 'russian';
 
-export type ExamSubjectKey = 'russian' | 'math' | 'biology';
+export type ExamSubjectKey = 'russian' | 'math' | 'physics' | 'informatics';
 
 export type Priority = 'high' | 'medium' | 'low';
 
