@@ -10,27 +10,28 @@ import type {
 } from '../types/planner';
 
 export const STORAGE_KEYS = {
-  LESSONS: 'lessons_bio_v1',
-  PROFILE: 'profile_bio_v1',
+  LESSONS: 'lessons_v1',
+  PROFILE: 'profile_v1',
   THEME: 'theme_v1',
   WINTER: 'winter_theme_v1',
-  DEMO: 'demo_shown_bio_v1',
-  FOCUS: 'focus_bio_v1',
+  DEMO: 'demo_shown_v1',
+  FOCUS: 'focus_v1',
   SOUND: 'sound_v1',
-  EXAMS: 'exams_bio_v1',
-  MISTAKES: 'mistakes_bio_v1',
-  MATERIALS: 'materials_bio_v1',
-  MATERIAL_FOLDERS: 'material_folders_bio_v1',
-  UNIVERSITIES: 'universities_bio_v1',
-  SCHEDULE: 'schedule_bio_v1',
-  CODIFIER: 'codifier_bio_v1',
+  EXAMS: 'exams_v1',
+  MISTAKES: 'mistakes_v1',
+  MATERIALS: 'materials_v1',
+  MATERIAL_FOLDERS: 'material_folders_v1',
+  UNIVERSITIES: 'universities_v1',
+  SCHEDULE: 'schedule_v1',
+  CODIFIER: 'codifier_v2',
   CODIFIER_LEGACY: 'codifier_v1',
   QUOTE_HIDDEN: 'quote_hidden',
   LAST_CONFETTI: 'last_confetti',
-  PENDING_SHEET_OPS: 'pending_sheet_ops_bio_v1',
+  PENDING_SHEET_OPS: 'pending_sheet_ops_v1',
 } as const;
 
-export const DEFAULT_SHEETS_CSV_URL = '';
+export const DEFAULT_SHEETS_CSV_URL =
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vRStEOz0yo1xWxR9byLXjv7RO4ypdXJ5ZSgX3CeMdyjF-1kUNRZoOIH_JRGJnBo6Q/pub?output=csv';
 
 export const DEFAULT_DRIVE_FOLDERS: DriveFolderSource[] = [];
 
@@ -58,13 +59,22 @@ export interface SubjectConfig {
 
 export const SUBJECTS: SubjectConfig[] = [
   {
-    key: 'biology',
-    label: 'Биология',
-    short: 'Био',
-    color: '#059669',
-    bgSoft: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-    textClass: 'text-emerald-600 dark:text-emerald-400',
-    gradient: ['#34d399', '#059669'],
+    key: 'physics',
+    label: 'Физика',
+    short: 'Физ',
+    color: '#7c3aed',
+    bgSoft: 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+    textClass: 'text-violet-600 dark:text-violet-400',
+    gradient: ['#a78bfa', '#7c3aed'],
+  },
+  {
+    key: 'informatics',
+    label: 'Информатика',
+    short: 'Инф',
+    color: '#4f46e5',
+    bgSoft: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
+    textClass: 'text-indigo-600 dark:text-indigo-400',
+    gradient: ['#818cf8', '#4f46e5'],
   },
   {
     key: 'math',
@@ -112,7 +122,8 @@ export interface ExamSubjectConfig {
 export const EXAM_SUBJECTS: ExamSubjectConfig[] = [
   { key: 'russian', label: 'Русский язык', short: 'Рус', color: '#e11d48' },
   { key: 'math', label: 'Профильная математика', short: 'Мат', color: '#d97706' },
-  { key: 'biology', label: 'Биология', short: 'Био', color: '#059669' },
+  { key: 'physics', label: 'Физика', short: 'Физ', color: '#7c3aed' },
+  { key: 'informatics', label: 'Информатика', short: 'Инф', color: '#4f46e5' },
 ];
 
 export const EXAM_SCHEMA: Record<
@@ -139,16 +150,24 @@ export const EXAM_SCHEMA: Record<
       [31, 100], [32, 100], [33, 100],
     ],
   },
-  biology: {
-    // ЕГЭ 2027 ФИПИ: 28 заданий; Ч1 (№1–21) = 35 б. (№21 снижен до 1 б.), Ч2 (№22–28) = 22 б. (№26 повышен до 4 б.), итого 57 б.
-    taskWeights: [1, 2, 1, 1, 1, 2, 2, 2, 1, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 1, 3, 3, 3, 3, 4, 3, 3],
+  physics: {
+    // ЕГЭ 2027 ФИПИ: 26 заданий; Ч1 (№1–20) = 28 б., Ч2 (№21–26) = 17 б., итого 45 б.
+    taskWeights: [1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1, 1, 2, 2, 1, 2, 2, 1, 1, 3, 2, 2, 3, 3, 4],
     primaryToSecondary: [
-      [0, 0], [1, 3], [2, 5], [3, 7], [4, 10], [5, 12], [6, 14], [7, 17], [8, 19], [9, 21],
-      [10, 24], [11, 26], [12, 28], [13, 31], [14, 33], [15, 36], [16, 38], [17, 40], [18, 41], [19, 43],
-      [20, 45], [21, 46], [22, 48], [23, 50], [24, 51], [25, 53], [26, 55], [27, 56], [28, 58], [29, 60],
-      [30, 61], [31, 63], [32, 65], [33, 66], [34, 68], [35, 70], [36, 71], [37, 72], [38, 73], [39, 74],
-      [40, 75], [41, 76], [42, 77], [43, 78], [44, 79], [45, 80], [46, 81], [47, 83], [48, 85], [49, 86],
-      [50, 88], [51, 90], [52, 91], [53, 93], [54, 95], [55, 96], [56, 98], [57, 100],
+      [0, 0], [1, 5], [2, 9], [3, 14], [4, 18], [5, 23], [6, 27], [7, 32], [8, 36], [9, 39],
+      [10, 41], [11, 43], [12, 44], [13, 46], [14, 48], [15, 49], [16, 51], [17, 53], [18, 54], [19, 56],
+      [20, 58], [21, 59], [22, 61], [23, 62], [24, 64], [25, 65], [26, 67], [27, 68], [28, 70], [29, 71],
+      [30, 73], [31, 74], [32, 76], [33, 77], [34, 79], [35, 80], [36, 82], [37, 84], [38, 86], [39, 88],
+      [40, 90], [41, 92], [42, 94], [43, 96], [44, 98], [45, 100],
+    ],
+  },
+  informatics: {
+    // ЕГЭ 2027 ФИПИ: 27 заданий; №1–25 по 1 б., №26–27 по 2 б., итого 29 б.
+    taskWeights: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2],
+    primaryToSecondary: [
+      [0, 0], [1, 7], [2, 14], [3, 20], [4, 27], [5, 34], [6, 40], [7, 43], [8, 46], [9, 48],
+      [10, 51], [11, 54], [12, 56], [13, 59], [14, 62], [15, 64], [16, 67], [17, 70], [18, 72], [19, 75],
+      [20, 78], [21, 80], [22, 83], [23, 85], [24, 88], [25, 90], [26, 93], [27, 95], [28, 98], [29, 100],
     ],
   },
 };
@@ -156,8 +175,13 @@ export const EXAM_SCHEMA: Record<
 export const EXAM_DURATION_MINUTES: Record<ExamSubjectKey, number> = {
   russian: 210, // 3 ч 30 мин
   math: 235, // 3 ч 55 мин
-  biology: 235, // 3 ч 55 мин
+  physics: 235, // 3 ч 55 мин
+  informatics: 235, // 3 ч 55 мин
 };
+
+const INFORMATICS_TASK_MINUTES = [
+  3, 3, 3, 2, 4, 4, 5, 4, 6, 3, 3, 6, 3, 3, 3, 5, 14, 8, 6, 8, 11, 7, 8, 18, 20, 35, 40,
+];
 
 export function recommendedTaskMinutes(subject: ExamSubjectKey, idx: number): number {
   const num = idx + 1;
@@ -172,16 +196,20 @@ export function recommendedTaskMinutes(subject: ExamSubjectKey, idx: number): nu
     if (num === 14 || num === 17) return 25;
     return 40; // 18, 19
   }
-  // biology (28 tasks, 235 min total)
-  if (num <= 21) {
-    const w = EXAM_SCHEMA.biology.taskWeights[idx] ?? 1;
-    if (w === 1) return 3;
-    if (num === 6 || num === 10 || num === 14 || num === 17 || num === 19 || num === 20) return 5;
-    return 4;
+  if (subject === 'informatics') {
+    return INFORMATICS_TASK_MINUTES[idx] ?? 5;
   }
-  if (num === 26) return 28;
-  if (num >= 27) return 22;
-  return 20; // 22–25
+  // physics (26 tasks, 235 min total)
+  if (num <= 20) {
+    const w = EXAM_SCHEMA.physics.taskWeights[idx] ?? 1;
+    return w === 2 ? 7 : 5;
+  }
+  if (num === 21) return 18;
+  if (num === 22) return 13;
+  if (num === 23) return 15;
+  if (num === 24) return 22;
+  if (num === 25) return 23;
+  return 30; // 26
 }
 
 export function weightsTotal(k: ExamSubjectKey): number {
@@ -211,7 +239,8 @@ export function primaryToSecondary(k: ExamSubjectKey, p: number): number {
 export const EGE_DATES: { key: ExamSubjectKey; subject: string; shortDate: string; timestamp: number; color: string }[] = [
   { key: 'russian', subject: 'Русский язык', shortDate: '4 июня', timestamp: new Date(2027, 5, 4, 10, 0).getTime(), color: '#e11d48' },
   { key: 'math', subject: 'Профильная математика', shortDate: '7 июня', timestamp: new Date(2027, 5, 7, 10, 0).getTime(), color: '#d97706' },
-  { key: 'biology', subject: 'Биология', shortDate: '14 июня', timestamp: new Date(2027, 5, 14, 10, 0).getTime(), color: '#059669' },
+  { key: 'physics', subject: 'Физика', shortDate: '11 июня', timestamp: new Date(2027, 5, 11, 10, 0).getTime(), color: '#7c3aed' },
+  { key: 'informatics', subject: 'Информатика', shortDate: '18 июня', timestamp: new Date(2027, 5, 18, 10, 0).getTime(), color: '#4f46e5' },
 ];
 
 export const QUOTES = [
@@ -227,37 +256,38 @@ export const QUOTES = [
 
 export const DEFAULT_UNIVERSITIES: UniversityTarget[] = [
   {
-    id: 'uni_hse_biotech',
-    university: 'НИУ ВШЭ',
-    program: 'Клеточная и молекулярная биотехнология',
-    city: 'Москва',
-    subjects: ['biology', 'math', 'russian'],
-    passingScore: 282,
-    paidScore: 230,
-    budgetPlaces: 35,
-    note: 'Профильная математика + Биология + Русский',
+    id: 'uni_mipt_pmf',
+    university: 'МФТИ',
+    program: 'Прикладная математика и физика',
+    city: 'Долгопрудный / Москва',
+    subjects: ['math', 'physics', 'russian'],
+    passingScore: 289,
+    paidScore: 255,
+    budgetPlaces: 120,
+    note: 'Профильная математика + Физика + Русский',
     createdAt: 1,
   },
   {
-    id: 'uni_spbu_bio',
-    university: 'СПбГУ',
-    program: 'Биология',
-    city: 'Санкт-Петербург',
-    subjects: ['biology', 'math', 'russian'],
-    passingScore: 272,
-    paidScore: 210,
-    budgetPlaces: 75,
+    id: 'uni_hse_pmi',
+    university: 'НИУ ВШЭ',
+    program: 'Прикладная математика и информатика',
+    city: 'Москва',
+    subjects: ['math', 'informatics', 'russian'],
+    passingScore: 295,
+    paidScore: 260,
+    budgetPlaces: 140,
+    note: 'Профильная математика + Информатика + Русский',
     createdAt: 2,
   },
   {
-    id: 'uni_itmo_biotech',
+    id: 'uni_itmo_se',
     university: 'Университет ИТМО',
-    program: 'Биотехнология',
+    program: 'Программная инженерия',
     city: 'Санкт-Петербург',
-    subjects: ['math', 'biology', 'russian'],
-    passingScore: 268,
-    paidScore: 205,
-    budgetPlaces: 95,
+    subjects: ['math', 'informatics', 'russian'],
+    passingScore: 282,
+    paidScore: 235,
+    budgetPlaces: 110,
     note: 'Учитывает ИД до +10 баллов',
     createdAt: 3,
   },
@@ -322,35 +352,62 @@ export const EXAM_TASK_SPECS: Record<ExamSubjectKey, ExamTaskSpec[]> = {
     { taskNum: 18, title: 'Задачи с параметром', codes: '2.10, 3.2', level: 'В', maxPoints: 4 },
     { taskNum: 19, title: 'Числа и их свойства', codes: '1.1, 1.2, 3.7', level: 'В', maxPoints: 4 },
   ],
-  biology: [
-    { taskNum: 1, title: 'Современная биология — комплексная наука (таблица)', codes: '1.1, 1.2, 1.3', level: 'Б', maxPoints: 1 },
-    { taskNum: 2, title: 'Методы биологической науки, эксперимент (множественный выбор)', codes: '1.3', level: 'Б', maxPoints: 2 },
-    { taskNum: 3, title: 'Генетическая информация, хромосомный набор, трофические цепи', codes: '2.2, 2.3, 2.5, 2.6, 7.4', level: 'Б', maxPoints: 1 },
-    { taskNum: 4, title: 'Моно- и дигибридное, анализирующее скрещивание', codes: '3.3', level: 'Б', maxPoints: 1 },
-    { taskNum: 5, title: 'Клетка и организм — биологические системы (задание с рисунком)', codes: '2.1–2.6, 3.1–3.7', level: 'Б', maxPoints: 1 },
-    { taskNum: 6, title: 'Клетка и организм — установление соответствия (с рисунком)', codes: '2.1–2.6, 3.1–3.7', level: 'П', maxPoints: 2 },
-    { taskNum: 7, title: 'Клетка, организм, селекция, биотехнология (множественный выбор)', codes: '2.1–2.6, 3.1–3.7', level: 'Б', maxPoints: 2 },
-    { taskNum: 8, title: 'Клетка, организм, селекция, биотехнология (последовательность)', codes: '2.1–2.6, 3.1–3.7', level: 'П', maxPoints: 2 },
-    { taskNum: 9, title: 'Многообразие организмов: грибы, растения, животные (рисунок)', codes: '4.1–4.5', level: 'Б', maxPoints: 1 },
-    { taskNum: 10, title: 'Многообразие организмов: грибы, растения, животные (соответствие)', codes: '4.1–4.5', level: 'П', maxPoints: 2 },
-    { taskNum: 11, title: 'Многообразие организмов: грибы, растения, животные (выбор)', codes: '4.1–4.5', level: 'Б', maxPoints: 2 },
-    { taskNum: 12, title: 'Основные систематические категории и соподчинённость (последовательность)', codes: '4.1', level: 'Б', maxPoints: 2 },
-    { taskNum: 13, title: 'Организм человека и его здоровье (задание с рисунком)', codes: '5.1–5.7', level: 'Б', maxPoints: 1 },
-    { taskNum: 14, title: 'Организм человека и его здоровье (установление соответствия)', codes: '5.1–5.7', level: 'П', maxPoints: 2 },
-    { taskNum: 15, title: 'Организм человека и его здоровье (множественный выбор)', codes: '5.1–5.7', level: 'Б', maxPoints: 2 },
-    { taskNum: 16, title: 'Организм человека и его здоровье (установление последовательности)', codes: '5.1–5.7', level: 'П', maxPoints: 2 },
-    { taskNum: 17, title: 'Эволюция живой природы (множественный выбор, работа с текстом)', codes: '6.1–6.5', level: 'Б', maxPoints: 2 },
-    { taskNum: 18, title: 'Экосистемы и биосфера (множественный выбор)', codes: '7.1–7.6', level: 'Б', maxPoints: 2 },
-    { taskNum: 19, title: 'Эволюция, происхождение человека и экосистемы (соответствие)', codes: '6.1–6.5, 7.1–7.6', level: 'П', maxPoints: 2 },
-    { taskNum: 20, title: 'Общебиологические закономерности (работа с таблицей)', codes: '2.2–2.6, 3.1–3.7, 5.1–5.7, 6.1–7.6', level: 'П', maxPoints: 2 },
-    { taskNum: 21, title: 'Анализ экспериментальных данных в таблице или на графике (2027: 1 б.)', codes: '1.1–1.3, 2.1–2.6, 4.2–7.6', level: 'Б', maxPoints: 1 },
-    { taskNum: 22, title: 'Методология эксперимента: переменные, контроль, нулевая гипотеза', codes: '1.1–7.5', level: 'П', maxPoints: 3 },
-    { taskNum: 23, title: 'Анализ экспериментальных данных: выводы и прогнозы', codes: '1.1–7.6', level: 'В', maxPoints: 3 },
-    { taskNum: 24, title: 'Задание с изображением биологического объекта (развёрнутый ответ)', codes: '2.1–7.6', level: 'В', maxPoints: 3 },
-    { taskNum: 25, title: 'Обобщение знаний о человеке и многообразии организмов', codes: '2.1–2.6, 4.1–4.5, 5.1–5.7', level: 'В', maxPoints: 3 },
-    { taskNum: 26, title: 'Обобщение знаний по общей биологии в новой ситуации (2027: 4 б.)', codes: '2.1–2.6, 3.1–3.7, 6.1–7.6', level: 'В', maxPoints: 4 },
-    { taskNum: 27, title: 'Задачи по цитологии (биосинтез, деление) и эволюции (Харди — Вайнберг)', codes: '2.2–2.6, 6.2', level: 'В', maxPoints: 3 },
-    { taskNum: 28, title: 'Генетические задачи на применение знаний в новой ситуации', codes: '3.3', level: 'В', maxPoints: 3 },
+  physics: [
+    { taskNum: 1, title: 'Кинематика: равномерное и равноускоренное движение, графики', codes: '1.1.5, 1.1.6', level: 'Б', maxPoints: 1 },
+    { taskNum: 2, title: 'Динамика: законы Ньютона и силы в механике', codes: '1.2.4, 1.2.6–1.2.8', level: 'Б', maxPoints: 1 },
+    { taskNum: 3, title: 'Законы сохранения в механике (импульс, работа, энергия)', codes: '1.4.1, 1.4.3–1.4.8', level: 'Б', maxPoints: 1 },
+    { taskNum: 4, title: 'Статика, гидростатика и механические колебания и волны', codes: '1.3.1–1.3.6, 1.5.2–1.5.5', level: 'Б', maxPoints: 1 },
+    { taskNum: 5, title: 'Механика: анализ физических процессов (множественный выбор)', codes: '1.1–1.5', level: 'П', maxPoints: 2 },
+    { taskNum: 6, title: 'Механика: изменение физических величин (соответствие)', codes: '1.1–1.5', level: 'Б', maxPoints: 2 },
+    { taskNum: 7, title: 'Молекулярная физика и уравнение состояния идеального газа', codes: '2.1.8–2.1.12', level: 'Б', maxPoints: 1 },
+    { taskNum: 8, title: 'Термодинамика: первый закон и КПД тепловых двигателей', codes: '2.2.4–2.2.10', level: 'Б', maxPoints: 1 },
+    { taskNum: 9, title: 'МКТ и термодинамика: анализ процессов (множественный выбор)', codes: '2.1–2.2', level: 'П', maxPoints: 2 },
+    { taskNum: 10, title: 'МКТ и термодинамика: изменение величин (соответствие)', codes: '2.1–2.2', level: 'Б', maxPoints: 2 },
+    { taskNum: 11, title: 'Электростатика и законы постоянного тока', codes: '3.1.2, 3.2.1–3.2.9', level: 'Б', maxPoints: 1 },
+    { taskNum: 12, title: 'Магнитное поле и электромагнитная индукция', codes: '3.3.3–3.4.7', level: 'Б', maxPoints: 1 },
+    { taskNum: 13, title: 'Электромагнитные колебания и геометрическая/волновая оптика', codes: '3.5.1, 3.6.2–3.6.7', level: 'Б', maxPoints: 1 },
+    { taskNum: 14, title: 'Электродинамика: анализ явлений (множественный выбор)', codes: '3.1–3.6', level: 'П', maxPoints: 2 },
+    { taskNum: 15, title: 'Электродинамика: изменение величин и графики (соответствие)', codes: '3.1–3.6', level: 'Б', maxPoints: 2 },
+    { taskNum: 16, title: 'Физика атома и атомного ядра, радиоактивный распад', codes: '4.2.1, 4.3.1–4.3.4', level: 'Б', maxPoints: 1 },
+    { taskNum: 17, title: 'Квантовая физика: фотоэффект, уровни энергии и ядерные реакции', codes: '4.1–4.3', level: 'Б', maxPoints: 2 },
+    { taskNum: 18, title: 'Физический смысл законов и явлений (множественный выбор)', codes: '1–4', level: 'Б', maxPoints: 2 },
+    { taskNum: 19, title: 'Погрешности прямых измерений по показаниям приборов', codes: '1–3', level: 'Б', maxPoints: 1 },
+    { taskNum: 20, title: 'Планирование эксперимента и подбор оборудования', codes: '1–4', level: 'Б', maxPoints: 1 },
+    { taskNum: 21, title: 'Качественная задача с развёрнутым объяснением (электродинамика)', codes: '3.1–3.6', level: 'П', maxPoints: 3 },
+    { taskNum: 22, title: 'Расчётная задача повышенного уровня (механика)', codes: '1.1–1.5', level: 'П', maxPoints: 2 },
+    { taskNum: 23, title: 'Расчётная задача повышенного уровня (МКТ и термодинамика)', codes: '2.1–2.2', level: 'П', maxPoints: 2 },
+    { taskNum: 24, title: 'Расчётная задача высокого уровня (МКТ и термодинамика)', codes: '2.1–2.2', level: 'В', maxPoints: 3 },
+    { taskNum: 25, title: 'Расчётная задача высокого уровня (электродинамика)', codes: '3.1–3.6', level: 'В', maxPoints: 3 },
+    { taskNum: 26, title: 'Задача высокого уровня (механика) с обоснованием применимости законов', codes: '1.1–1.4', level: 'В', maxPoints: 4 },
+  ],
+  informatics: [
+    { taskNum: 1, title: 'Анализ информационных моделей (графы и весовые матрицы)', codes: '2.10', level: 'Б', maxPoints: 1 },
+    { taskNum: 2, title: 'Таблицы истинности и логические выражения', codes: '2.7', level: 'Б', maxPoints: 1 },
+    { taskNum: 3, title: 'Поиск и фильтрация в реляционных базах данных', codes: '4.5', level: 'Б', maxPoints: 1 },
+    { taskNum: 4, title: 'Кодирование и декодирование информации (условие Фано)', codes: '2.1', level: 'Б', maxPoints: 1 },
+    { taskNum: 5, title: 'Анализ и выполнение алгоритмов для формальных исполнителей', codes: '3.3', level: 'Б', maxPoints: 1 },
+    { taskNum: 6, title: 'Определение результатов работы алгоритмов (Черепаха и др.)', codes: '3.3', level: 'Б', maxPoints: 1 },
+    { taskNum: 7, title: 'Кодирование графической и звуковой информации', codes: '2.6', level: 'Б', maxPoints: 1 },
+    { taskNum: 8, title: 'Комбинаторика: подсчёт количества кодовых слов и чисел', codes: '2.2', level: 'Б', maxPoints: 1 },
+    { taskNum: 9, title: 'Обработка числовой информации в электронных таблицах', codes: '4.2', level: 'Б', maxPoints: 1 },
+    { taskNum: 10, title: 'Поиск информации в текстовом документе', codes: '4.6', level: 'Б', maxPoints: 1 },
+    { taskNum: 11, title: 'Вычисление объёма памяти для идентификаторов и паролей', codes: '2.2', level: 'П', maxPoints: 1 },
+    { taskNum: 12, title: 'Выполнение алгоритмов для исполнителя (Редактор / Машина Тьюринга)', codes: '3.3', level: 'П', maxPoints: 1 },
+    { taskNum: 13, title: 'Компьютерные сети: IP-адреса, маски подсети и адресация', codes: '1.2', level: 'П', maxPoints: 1 },
+    { taskNum: 14, title: 'Позиционные системы счисления и арифметические выражения', codes: '2.3', level: 'П', maxPoints: 1 },
+    { taskNum: 15, title: 'Истинность логических выражений с делителями и поразрядной конъюнкцией', codes: '2.7', level: 'П', maxPoints: 1 },
+    { taskNum: 16, title: 'Вычисление значений рекурсивных функций', codes: '3.7', level: 'П', maxPoints: 1 },
+    { taskNum: 17, title: 'Обработка числовых последовательностей из файла (пары/тройки)', codes: '3.10', level: 'П', maxPoints: 1 },
+    { taskNum: 18, title: 'Динамическое программирование в электронных таблицах (Робот)', codes: '4.5', level: 'П', maxPoints: 1 },
+    { taskNum: 19, title: 'Теория игр: выигрышная стратегия (1-й ход)', codes: '2.15', level: 'Б', maxPoints: 1 },
+    { taskNum: 20, title: 'Теория игр: выигрышная стратегия (2-й ход)', codes: '2.15', level: 'П', maxPoints: 1 },
+    { taskNum: 21, title: 'Теория игр: полный анализ выигрышных стратегий', codes: '2.15', level: 'В', maxPoints: 1 },
+    { taskNum: 22, title: 'Параллельные процессы и диаграмма выполнения задач', codes: '1.1', level: 'П', maxPoints: 1 },
+    { taskNum: 23, title: 'Динамическое программирование: подсчёт числа программ', codes: '3.3', level: 'П', maxPoints: 1 },
+    { taskNum: 24, title: 'Обработка символьных строк из файла', codes: '3.9', level: 'В', maxPoints: 1 },
+    { taskNum: 25, title: 'Обработка целых чисел: делители и маски чисел', codes: '3.4', level: 'В', maxPoints: 1 },
+    { taskNum: 26, title: 'Сортировка и жадные алгоритмы для данных из файла', codes: '3.10', level: 'В', maxPoints: 2 },
+    { taskNum: 27, title: 'Анализ больших данных и кластеризация (файлы А и Б)', codes: '4.1', level: 'В', maxPoints: 2 },
   ],
 };
 
@@ -394,50 +451,38 @@ export const DEFAULT_CODIFIER_TOPICS: CodifierTopic[] = [
   { id: 'cod_math_27_13', subject: 'math', section: '7. Геометрия', code: '7.2–7.4', title: 'Стереометрия: объёмы, площади, углы, расстояния и сечения многогранников', egeTaskNums: '№3, 14', level: 'П', status: 'not_started' },
   { id: 'cod_math_27_14', subject: 'math', section: '7. Геометрия', code: '7.5', title: 'Векторы и координаты на плоскости и в пространстве', egeTaskNums: '№2, 14', level: 'Б', status: 'not_started' },
 
-  // Биология (Кодификатор ФИПИ ЕГЭ 2027)
-  { id: 'cod_bio_27_1', subject: 'biology', section: '1. Биология как наука. Живые системы', code: '1.1', title: 'Современная биология — комплексная наука, биологические дисциплины и практическое значение', egeTaskNums: '№1, 21–23', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_2', subject: 'biology', section: '1. Биология как наука. Живые системы', code: '1.2', title: 'Свойства живых систем и уровни организации живой природы', egeTaskNums: '№1, 21–23', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_3', subject: 'biology', section: '1. Биология как наука. Живые системы', code: '1.3', title: 'Методы биологии: наблюдение, измерение, эксперимент, переменные, нулевая гипотеза', egeTaskNums: '№1–2, 21–23', level: 'П', status: 'not_started' },
+  // Физика (Кодификатор ФИПИ ЕГЭ 2027)
+  { id: 'cod_phys_27_1', subject: 'physics', section: '1. Механика', code: '1.1', title: 'Кинематика: равномерное и равноускоренное движение, свободное падение, движение по окружности', egeTaskNums: '№1, 5–6, 22, 26', level: 'Б', status: 'not_started' },
+  { id: 'cod_phys_27_2', subject: 'physics', section: '1. Механика', code: '1.2', title: 'Динамика: инерциальные системы отсчёта, законы Ньютона, силы тяжести, упругости и трения', egeTaskNums: '№2, 5–6, 22, 26', level: 'Б', status: 'not_started' },
+  { id: 'cod_phys_27_3', subject: 'physics', section: '1. Механика', code: '1.3', title: 'Статика и гидростатика: момент силы, равновесие тел, давление, закон Архимеда', egeTaskNums: '№4, 5–6, 22, 26', level: 'Б', status: 'not_started' },
+  { id: 'cod_phys_27_4', subject: 'physics', section: '1. Механика', code: '1.4', title: 'Законы сохранения в механике: импульс, механическая работа, мощность, кинетическая и потенциальная энергия', egeTaskNums: '№3, 5–6, 22, 26', level: 'П', status: 'not_started' },
+  { id: 'cod_phys_27_5', subject: 'physics', section: '1. Механика', code: '1.5', title: 'Механические колебания и волны: маятники, период, частота, резонанс и звук', egeTaskNums: '№4–6, 18', level: 'Б', status: 'not_started' },
 
-  { id: 'cod_bio_27_4', subject: 'biology', section: '2. Клетка как биологическая система', code: '2.1', title: 'Клеточная теория, методы цитологии (микроскопия, центрифугирование, меченые атомы)', egeTaskNums: '№5–8, 24', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_5', subject: 'biology', section: '2. Клетка как биологическая система', code: '2.2', title: 'Химический состав клетки: вода, минеральные соли, белки, углеводы, липиды, ДНК, РНК, АТФ', egeTaskNums: '№3, 5–8, 27', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_6', subject: 'biology', section: '2. Клетка как биологическая система', code: '2.3', title: 'Прокариоты и эукариоты: мембрана, транспорт веществ, органоиды, ядро, сравнение клеток', egeTaskNums: '№3, 5–8, 24–26', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_7', subject: 'biology', section: '2. Клетка как биологическая система', code: '2.4', title: 'Метаболизм клетки: ферменты, фотосинтез, хемосинтез, брожение и энергетический обмен', egeTaskNums: '№5–8, 20, 26–27', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_8', subject: 'biology', section: '2. Клетка как биологическая система', code: '2.5', title: 'Реакции матричного синтеза: генетический код, транскрипция, трансляция, оперон, вирусы', egeTaskNums: '№3, 5–8, 27', level: 'В', status: 'not_started' },
-  { id: 'cod_bio_27_9', subject: 'biology', section: '2. Клетка как биологическая система', code: '2.6', title: 'Клеточный цикл: интерфаза, репликация ДНК, кариотип и митоз', egeTaskNums: '№3, 5–8, 24, 27', level: 'В', status: 'not_started' },
+  { id: 'cod_phys_27_6', subject: 'physics', section: '2. Молекулярная физика и термодинамика', code: '2.1', title: 'МКТ: основное уравнение, идеальный газ, изопроцессы, насыщенный пар и влажность воздуха', egeTaskNums: '№7, 9–10, 23–24', level: 'Б', status: 'not_started' },
+  { id: 'cod_phys_27_7', subject: 'physics', section: '2. Молекулярная физика и термодинамика', code: '2.2', title: 'Термодинамика: внутренняя энергия, работа газа, первый закон, теплоёмкость и цикл Карно', egeTaskNums: '№8–10, 23–24', level: 'П', status: 'not_started' },
 
-  { id: 'cod_bio_27_10', subject: 'biology', section: '3. Организм как биологическая система', code: '3.1', title: 'Размножение и онтогенез: мейоз, гаметогенез, эмбриогенез и жизненные циклы растений', egeTaskNums: '№5–8, 24, 26', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_11', subject: 'biology', section: '3. Организм как биологическая система', code: '3.2', title: 'Основные понятия и символика генетики, методы генетики (гибридологический, цитологический)', egeTaskNums: '№4–8', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_12', subject: 'biology', section: '3. Организм как биологическая система', code: '3.3', title: 'Законы Менделя, сцепление генов (Т. Морган), генетика пола, взаимодействие генов', egeTaskNums: '№4, 28', level: 'В', status: 'not_started' },
-  { id: 'cod_bio_27_13', subject: 'biology', section: '3. Организм как биологическая система', code: '3.4', title: 'Модификационная, комбинативная и мутационная изменчивость, закон Вавилова', egeTaskNums: '№5–8, 20, 26', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_14', subject: 'biology', section: '3. Организм как биологическая система', code: '3.5', title: 'Генетика человека: методы изучения, кариотип и наследственные болезни', egeTaskNums: '№5–8, 20', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_15', subject: 'biology', section: '3. Организм как биологическая система', code: '3.6', title: 'Селекция растений, животных и микроорганизмов: центры Вавилова, отбор, полиплоидия, гетерозис', egeTaskNums: '№7–8, 20, 26', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_16', subject: 'biology', section: '3. Организм как биологическая система', code: '3.7', title: 'Биотехнология: микробиологический синтез, клеточная и генная инженерия, клонирование', egeTaskNums: '№7–8, 20, 26', level: 'П', status: 'not_started' },
+  { id: 'cod_phys_27_8', subject: 'physics', section: '3. Электродинамика', code: '3.1', title: 'Электрическое поле: закон Кулона, напряжённость, потенциал, конденсаторы и энергия поля', egeTaskNums: '№11, 14–15, 21, 25', level: 'Б', status: 'not_started' },
+  { id: 'cod_phys_27_9', subject: 'physics', section: '3. Электродинамика', code: '3.2', title: 'Законы постоянного тока: закон Ома для полной цепи, соединение проводников, работа и мощность', egeTaskNums: '№11, 14–15, 21, 25', level: 'П', status: 'not_started' },
+  { id: 'cod_phys_27_10', subject: 'physics', section: '3. Электродинамика', code: '3.3', title: 'Магнитное поле: индукция, сила Ампера и сила Лоренца', egeTaskNums: '№12, 14–15, 21, 25', level: 'П', status: 'not_started' },
+  { id: 'cod_phys_27_11', subject: 'physics', section: '3. Электродинамика', code: '3.4', title: 'Электромагнитная индукция: закон Фарадея, правило Ленца, самоиндукция и энергия магнитного поля', egeTaskNums: '№12, 14–15, 21, 25', level: 'В', status: 'not_started' },
+  { id: 'cod_phys_27_12', subject: 'physics', section: '3. Электродинамика', code: '3.5', title: 'Электромагнитные колебания и волны: колебательный контур, формула Томсона и шкала волн', egeTaskNums: '№13–15, 21, 25', level: 'П', status: 'not_started' },
+  { id: 'cod_phys_27_13', subject: 'physics', section: '3. Электродинамика', code: '3.6', title: 'Оптика: отражение и преломление света, тонкие линзы, интерференция и дифракция', egeTaskNums: '№13–15, 21, 25', level: 'П', status: 'not_started' },
 
-  { id: 'cod_bio_27_17', subject: 'biology', section: '4. Система и многообразие органического мира', code: '4.1', title: 'Систематика, бактерии, археи, грибы, протисты и таксисы одноклеточных', egeTaskNums: '№9–12, 24–25', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_18', subject: 'biology', section: '4. Система и многообразие органического мира', code: '4.2', title: 'Многоклеточные растения и растительные ткани (образовательная, покровная, проводящая и др.)', egeTaskNums: '№9–11, 24–25', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_19', subject: 'biology', section: '4. Система и многообразие органического мира', code: '4.3', title: 'Вегетативные и генеративные органы растений, транспорт воды, тропизмы и настии', egeTaskNums: '№9–11, 24–25', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_20', subject: 'biology', section: '4. Система и многообразие органического мира', code: '4.4', title: 'Многоклеточные животные и ткани животных (эпителиальная, соединительная, мышечная, нервная)', egeTaskNums: '№9–11, 24–25', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_21', subject: 'biology', section: '4. Система и многообразие органического мира', code: '4.5', title: 'Органы и системы органов беспозвоночных и позвоночных животных, эволюция систем', egeTaskNums: '№9–11, 24–25', level: 'В', status: 'not_started' },
+  { id: 'cod_phys_27_14', subject: 'physics', section: '4. Квантовая физика', code: '4.1', title: 'Корпускулярно-волновой дуализм: фотоны, фотоэффект, уравнение Эйнштейна и импульс фотона', egeTaskNums: '№17–18', level: 'Б', status: 'not_started' },
+  { id: 'cod_phys_27_15', subject: 'physics', section: '4. Квантовая физика', code: '4.2', title: 'Физика атома: планетарная модель, постулаты Бора, линейчатые спектры излучения и поглощения', egeTaskNums: '№16–18', level: 'Б', status: 'not_started' },
+  { id: 'cod_phys_27_16', subject: 'physics', section: '4. Квантовая физика', code: '4.3', title: 'Физика атомного ядра: радиоактивный распад, период полураспада, дефект массы и ядерные реакции', egeTaskNums: '№16–18', level: 'Б', status: 'not_started' },
 
-  { id: 'cod_bio_27_22', subject: 'biology', section: '5. Организм человека и его здоровье', code: '5.1', title: 'Нервная и эндокринная системы человека: рефлекторная дуга, отделы мозга, гормоны', egeTaskNums: '№13–16, 20, 25', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_23', subject: 'biology', section: '5. Организм человека и его здоровье', code: '5.2', title: 'Иммунная система человека: клеточный и гуморальный иммунитет, вакцины и сыворотки', egeTaskNums: '№13–16, 25', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_24', subject: 'biology', section: '5. Организм человека и его здоровье', code: '5.3', title: 'Кровеносная система и кровь человека: сердце, круги кровообращения, регуляция', egeTaskNums: '№13–16, 24–25', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_25', subject: 'biology', section: '5. Организм человека и его здоровье', code: '5.4', title: 'Дыхательная система человека: газообмен, регуляция дыхания и дыхательные объёмы', egeTaskNums: '№13–16, 24–25', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_26', subject: 'biology', section: '5. Организм человека и его здоровье', code: '5.5', title: 'Пищеварительная система человека: отделы ЖКТ, железы, ферменты и всасывание', egeTaskNums: '№13–16, 24–25', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_27', subject: 'biology', section: '5. Организм человека и его здоровье', code: '5.6', title: 'Кожа, терморегуляция и выделительная система: почки, нефрон и образование мочи', egeTaskNums: '№13–16, 24–25', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_28', subject: 'biology', section: '5. Организм человека и его здоровье', code: '5.7', title: 'Опорно-двигательная система человека: скелет, соединения костей и работа мышц', egeTaskNums: '№13–16, 24–25', level: 'Б', status: 'not_started' },
-
-  { id: 'cod_bio_27_29', subject: 'biology', section: '6. Теория эволюции. Развитие жизни на Земле', code: '6.1', title: 'Дарвинизм и синтетическая теория эволюции (СТЭ)', egeTaskNums: '№17, 19–20, 26', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_30', subject: 'biology', section: '6. Теория эволюции. Развитие жизни на Земле', code: '6.2', title: 'Популяция, закон Харди — Вайнберга, движущие силы эволюции, формы отбора и видообразование', egeTaskNums: '№17, 19–20, 26–27', level: 'В', status: 'not_started' },
-  { id: 'cod_bio_27_31', subject: 'biology', section: '6. Теория эволюции. Развитие жизни на Земле', code: '6.3', title: 'Макроэволюция и доказательства эволюции: переходные формы, гомологичные и аналогичные органы', egeTaskNums: '№17, 19–20, 24, 26', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_32', subject: 'biology', section: '6. Теория эволюции. Развитие жизни на Земле', code: '6.4', title: 'Гипотезы происхождения жизни (Опарин, Миллер — Юри), геохронология, эры и ароморфозы', egeTaskNums: '№17, 19–20, 24, 26', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_33', subject: 'biology', section: '6. Теория эволюции. Развитие жизни на Земле', code: '6.5', title: 'Антропогенез: движущие силы, стадии эволюции человека и единство человеческих рас', egeTaskNums: '№17, 19–20, 26', level: 'Б', status: 'not_started' },
-
-  { id: 'cod_bio_27_34', subject: 'biology', section: '7. Экосистемы и присущие им закономерности', code: '7.1', title: 'Задачи и методы экологии: полевые наблюдения, эксперименты и мониторинг', egeTaskNums: '№18–21', level: 'Б', status: 'not_started' },
-  { id: 'cod_bio_27_35', subject: 'biology', section: '7. Экосистемы и присущие им закономерности', code: '7.2', title: 'Экологические факторы (правило минимума Либиха), среды обитания и биотические связи', egeTaskNums: '№18–20, 26', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_36', subject: 'biology', section: '7. Экосистемы и присущие им закономерности', code: '7.3', title: 'Популяции: динамика численности, r/K-стратегии, экологическая ниша', egeTaskNums: '№18–20, 26', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_37', subject: 'biology', section: '7. Экосистемы и присущие им закономерности', code: '7.4', title: 'Экосистемы (Тенсли), трофические уровни, экологические пирамиды, сукцессии и агроценозы', egeTaskNums: '№3, 18–20, 26', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_38', subject: 'biology', section: '7. Экосистемы и присущие им закономерности', code: '7.5', title: 'Биосфера (В. И. Вернадский), круговороты углерода и азота, биомы суши', egeTaskNums: '№18–20, 26', level: 'П', status: 'not_started' },
-  { id: 'cod_bio_27_39', subject: 'biology', section: '7. Экосистемы и присущие им закономерности', code: '7.6', title: 'Экологические кризисы, антропогенное воздействие и охрана биоразнообразия', egeTaskNums: '№18–21, 26', level: 'Б', status: 'not_started' },
+  // Информатика (Кодификатор ФИПИ ЕГЭ 2027)
+  { id: 'cod_inf_27_1', subject: 'informatics', section: '1. Цифровая грамотность', code: '1.1–1.2', title: 'Параллельные процессы, диаграммы и адресация в компьютерных сетях (IPv4, маска подсети)', egeTaskNums: '№13, 22', level: 'П', status: 'not_started' },
+  { id: 'cod_inf_27_2', subject: 'informatics', section: '2. Теоретические основы информатики', code: '2.1–2.2', title: 'Кодирование информации, условие Фано и комбинаторика (подсчёт числа слов и паролей)', egeTaskNums: '№4, 8, 11', level: 'Б', status: 'not_started' },
+  { id: 'cod_inf_27_3', subject: 'informatics', section: '2. Теоретические основы информатики', code: '2.3, 2.6', title: 'Позиционные системы счисления, кодирование графических и звуковых данных', egeTaskNums: '№7, 14', level: 'Б', status: 'not_started' },
+  { id: 'cod_inf_27_4', subject: 'informatics', section: '2. Теоретические основы информатики', code: '2.7', title: 'Алгебра логики: таблицы истинности, логические законы, делимость и поразрядная конъюнкция', egeTaskNums: '№2, 15', level: 'П', status: 'not_started' },
+  { id: 'cod_inf_27_5', subject: 'informatics', section: '2. Теоретические основы информатики', code: '2.10', title: 'Информационное моделирование: графы, матрицы смежности и весовые таблицы', egeTaskNums: '№1', level: 'Б', status: 'not_started' },
+  { id: 'cod_inf_27_6', subject: 'informatics', section: '2. Теоретические основы информатики', code: '2.15', title: 'Теория игр: деревья решений и выигрышные стратегии в играх с камнями', egeTaskNums: '№19–21', level: 'П', status: 'not_started' },
+  { id: 'cod_inf_27_7', subject: 'informatics', section: '3. Алгоритмы и программирование', code: '3.3', title: 'Формальные исполнители, циклы и подсчёт числа программ динамическим программированием', egeTaskNums: '№5–6, 12, 23', level: 'П', status: 'not_started' },
+  { id: 'cod_inf_27_8', subject: 'informatics', section: '3. Алгоритмы и программирование', code: '3.4, 3.7', title: 'Рекурсивные функции, теория чисел, поиск делителей и масок целых чисел', egeTaskNums: '№16, 25', level: 'П', status: 'not_started' },
+  { id: 'cod_inf_27_9', subject: 'informatics', section: '3. Алгоритмы и программирование', code: '3.9', title: 'Обработка символьных и строковых данных из текстового файла', egeTaskNums: '№24', level: 'В', status: 'not_started' },
+  { id: 'cod_inf_27_10', subject: 'informatics', section: '3. Алгоритмы и программирование', code: '3.10', title: 'Обработка массивов из файла: пары/тройки, сортировка и жадные алгоритмы', egeTaskNums: '№17, 26', level: 'В', status: 'not_started' },
+  { id: 'cod_inf_27_11', subject: 'informatics', section: '4. Информационные технологии', code: '4.1', title: 'Анализ данных и кластеризация точек (файлы А и Б)', egeTaskNums: '№27', level: 'В', status: 'not_started' },
+  { id: 'cod_inf_27_12', subject: 'informatics', section: '4. Информационные технологии', code: '4.2, 4.5–4.6', title: 'Электронные таблицы, реляционные базы данных и поиск в текстовых документах', egeTaskNums: '№3, 9–10, 18', level: 'Б', status: 'not_started' },
 ];
