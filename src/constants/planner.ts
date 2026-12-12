@@ -27,6 +27,7 @@ export const STORAGE_KEYS = {
   CODIFIER_LEGACY: 'codifier_v1',
   QUOTE_HIDDEN: 'quote_hidden',
   LAST_CONFETTI: 'last_confetti',
+  PENDING_SHEET_OPS: 'pending_sheet_ops_bio_v1',
 } as const;
 
 export const DEFAULT_SHEETS_CSV_URL = '';
