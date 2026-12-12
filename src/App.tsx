@@ -552,6 +552,7 @@ export default function App() {
         exams={store.exams}
         profile={store.profile}
         isSyncing={store.isSyncing}
+        pendingSheetOpsCount={store.pendingSheetOpsCount}
         sheetsSyncError={store.sheetsSyncError}
         isDriveSyncing={store.isDriveSyncing}
         driveSyncError={store.driveSyncError}
@@ -561,8 +562,11 @@ export default function App() {
         onClose={() => setSettingsOpen(false)}
         onUpdateProfile={store.updateProfile}
         onToggleWinter={store.toggleWinterMode}
-        onSyncSheets={(urlOverride, examsUrlOverride) =>
-          void store.syncSheets(false, urlOverride, examsUrlOverride)
+        onSyncSheets={(urlOverride, examsUrlOverride, scriptUrlOverride) =>
+          void store.syncSheets(false, urlOverride, examsUrlOverride, scriptUrlOverride)
+        }
+        onPushAllToSheets={(scriptUrlOverride, csvUrlOverride) =>
+          void store.pushAllToGoogleSheets(scriptUrlOverride, csvUrlOverride)
         }
         onConnectGoogleDrive={() => void store.connectAndSyncGoogleDrive()}
         onDisconnectGoogleDrive={() => void store.disconnectGoogleDrive()}
